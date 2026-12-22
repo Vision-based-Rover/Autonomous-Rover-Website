@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>AWR — Autonomous Warehouse Robot</title>
   <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="style-v2.css">
   <link rel="icon" type="image/png" href="miclogo.png">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 </head>
@@ -73,7 +72,7 @@
           <span class="s-value">v6.2</span>
         </div>
         <div class="spec-cell">
-          <span class="s-label">Nav Accuracy</span>
+          <span class="s-label">Nav Accuracy (Sim)</span>
           <span class="s-value amber" data-target="92" data-suffix="%">0%</span>
         </div>
         <div class="spec-cell">
@@ -85,7 +84,7 @@
           <span class="s-value blue" data-target="15" data-suffix=" Hz">0 Hz</span>
         </div>
         <div class="spec-cell">
-          <span class="s-label">Collisions</span>
+          <span class="s-label">Collisions (Sim)</span>
           <span class="s-value green">ZERO</span>
         </div>
       </div>
@@ -93,7 +92,7 @@
       <div class="terminal-window">
         <div class="terminal-header">
           <div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div>
-          <span class="terminal-title">awr@sim-node: ~/awr/AI — bash</span>
+          <span class="terminal-title">awr@sim-node: ~/awr/AI — example output</span>
         </div>
         <div class="terminal-body"></div>
       </div>
@@ -106,7 +105,7 @@
         <video autoplay muted loop playsinline>
           <source src="showcase/warehouse_level_6.mp4" type="video/mp4">
         </video>
-        <div class="video-overlay"><pre>STATUS: MISSION_SUCCESS&#10;ACCURACY: 92.0 %&#10;COLLISIONS: 0</pre></div>
+        <div class="video-overlay"><pre>STATUS: MISSION_SUCCESS&#10;ACCURACY: 92.0 % (SIM)&#10;COLLISIONS: 0 (SIM)</pre></div>
         <div class="video-badge">SIM</div>
       </div>
     </section>
@@ -124,7 +123,7 @@
         <div class="metric-block">
           <div class="mb-val green">ZERO</div>
           <div class="mb-label">Collisions</div>
-          <div class="mb-sub">hard safety guarantee</div>
+          <div class="mb-sub">in simulation</div>
         </div>
         <div class="metric-sep"></div>
         <div class="metric-block">
@@ -154,7 +153,7 @@
         <div class="card" data-num="01">
           <div class="card-indicator"></div>
           <h3><i class="fas fa-brain"></i> RL-Trained Policy</h3>
-          <p>A PPO agent trained from scratch via curriculum learning in a custom Gymnasium warehouse simulation. 92% navigation accuracy across six difficulty levels — zero collisions.</p>
+          <p>A PPO agent trained from scratch via curriculum learning in a custom Gymnasium warehouse simulation. In simulation: 92% navigation accuracy across six difficulty levels, with zero collisions.</p>
           <div style="margin-top:14px;">
             <span class="tag amber">PPO v6.2</span><span class="tag">Stable-Baselines3</span><span class="tag">Gymnasium</span>
           </div>
@@ -170,9 +169,9 @@
         <div class="card" data-num="03">
           <div class="card-indicator"></div>
           <h3><i class="fas fa-shield-alt"></i> Safety-First Design</h3>
-          <p>A deterministic Safety Guard Node overrides RL commands whenever LiDAR-derived braking distance constraints are violated — guaranteeing zero collisions regardless of policy edge cases.</p>
+          <p>A deterministic Safety Guard Node overrides RL commands whenever LiDAR-derived braking distance constraints are violated, so avoiding a collision never depends on the policy alone.</p>
           <div style="margin-top:14px;">
-            <span class="tag green">Zero Collisions</span><span class="tag">Hard Override</span><span class="tag">Deterministic</span>
+            <span class="tag green">Zero Collisions in Sim</span><span class="tag">Hard Override</span><span class="tag">Deterministic</span>
           </div>
         </div>
       </div>
@@ -188,7 +187,7 @@
           <div class="progress-bar"><div class="progress-fill" style="--prog-w:100%"></div></div>
         </div>
         <div class="progress-wrap">
-          <div class="progress-label"><span>RL Policy — PPO v6.2 (92% accuracy)</span><span>Complete ✓</span></div>
+          <div class="progress-label"><span>RL Policy — PPO v6.2 (92% accuracy in simulation)</span><span>Complete ✓</span></div>
           <div class="progress-bar"><div class="progress-fill" style="--prog-w:100%"></div></div>
         </div>
         <div class="progress-wrap">
